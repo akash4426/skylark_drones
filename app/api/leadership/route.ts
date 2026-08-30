@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";import{leadershipUpdate}from"@/lib/analytics";import{loadData}from"@/lib/monday";export async function GET(){try{return NextResponse.json(leadershipUpdate(await loadData()))}catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Unable to load update."},{status:503})}}
